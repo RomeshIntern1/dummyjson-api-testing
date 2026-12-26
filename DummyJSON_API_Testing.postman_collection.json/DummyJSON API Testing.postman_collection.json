@@ -1,0 +1,264 @@
+{
+	"info": {
+		"_postman_id": "27f61337-288a-4b7a-b7b0-6d729a7fc0b3",
+		"name": "DummyJSON API Testing",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "61042953",
+		"_collection_link": "https://romeshsingh2002-8386855.postman.co/workspace/Romesh-Singh's-Workspace~4a17ebf1-4114-42e5-8da8-2d33c7aa3160/collection/61042953-27f61337-288a-4b7a-b7b0-6d729a7fc0b3?action=share&source=collection_link&creator=61042953"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status is 200\", () => {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Access token exists\", () => {",
+							"    const body = pm.response.json();",
+							"    pm.expect(body.accessToken).to.be.a(\"string\");",
+							"});",
+							"",
+							"const body = pm.response.json();",
+							"pm.environment.set(\"token\", body.accessToken);",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"emilys\",\n  \"password\": \"emilyspass\"\n}",
+					"options": {
+						"raw": {
+							"language": "text"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/auth/login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get current user with token",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "pm.test(\"Status is 200\", () => {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"User ID exists\", () => {\n    const body = pm.response.json();\n    pm.expect(body.id).to.be.a(\"number\");\n});",
+					"options": {
+						"raw": {
+							"language": "javascript"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/auth/me",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"auth",
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get current user without token",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "pm.test(\"Status is 401\", () => {\n    pm.response.to.have.status(401);\n});\n\npm.test(\"Response contains an error\", () => {\n    const body = pm.response.json();\n    pm.expect(body.message).to.be.a(\"string\");\n});",
+					"options": {
+						"raw": {
+							"language": "javascript"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/auth/me",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"auth",
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get a product",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "pm.test(\"Status is 200\", () => {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Product details are correct\", () => {\n    const body = pm.response.json();\n\n    pm.expect(body.id).to.eql(1);\n    pm.expect(body.title).to.be.a(\"string\");\n    pm.expect(body.price).to.be.a(\"number\");\n});",
+					"options": {
+						"raw": {
+							"language": "javascript"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/products/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"products",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Missing product",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "pm.test(\"Status is 404\", () => {\n    pm.response.to.have.status(404);\n});\n\npm.test(\"Error message exists\", () => {\n    const body = pm.response.json();\n    pm.expect(body.message).to.be.a(\"string\");\n});",
+					"options": {
+						"raw": {
+							"language": "javascript"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/products/999999",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"products",
+						"999999"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Search products",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "pm.test(\"Status is 200\", () => {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Search returns products\", () => {\n    const body = pm.response.json();\n\n    pm.expect(body.products.length).to.be.above(0);\n});",
+					"options": {
+						"raw": {
+							"language": "javascript"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/products/search?q=phone",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"products",
+						"search"
+					],
+					"query": [
+						{
+							"key": "q",
+							"value": "phone"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Pagination",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "pm.test(\"Status is 200\", () => {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Returns five products\", () => {\n    const body = pm.response.json();\n\n    pm.expect(body.products.length).to.eql(5);\n});\n\npm.test(\"Product IDs are 6 to 10\", () => {\n    const body = pm.response.json();\n\n    pm.expect(body.products.map(p => p.id))\n      .to.eql([6, 7, 8, 9, 10]);\n});",
+					"options": {
+						"raw": {
+							"language": "javascript"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/products?limit=5&skip=5",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"products"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "5"
+						},
+						{
+							"key": "skip",
+							"value": "5"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
